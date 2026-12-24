@@ -33,10 +33,15 @@ differences below about 0.3 are within seed-to-seed noise.
 | 18 | LSTM size 128 (vs 14) | retest with age | 11.49 | 13.06 | 9.92 | 12.00 | 11.62 | **kept** |
 | 19 | learning rate 0.0005 (vs 14) | steadier rounds | 12.36 | 13.72 | 11.47 | 13.77 | 12.83 | dropped |
 | 20 | FedProx, mu 0.1 (vs 14) | stronger pull | 11.90 | 14.42 | 11.34 | 13.79 | 12.86 | dropped, mu stays 0.01 |
+| 21 | 20 rounds (vs 18) | best round was the last in every seed | 11.92 | 13.04 | 10.65 | 11.21 | 11.71 | dropped, no gain |
+| 22 | learning rate 0.002 (vs 18) | #19 showed lower is worse | 11.76 | 13.37 | 10.10 | 12.02 | 11.81 | dropped |
 
-Runs 2-6 are compared with run 1. References at window 80 without age: local-only 13.01, pooled 12.47.
+**Locked for the final run: setting 18.** Runs 2-6 are compared with run 1. References at window 80 without age: local-only 13.01, pooled 12.47.
 References at window 80 with age (setting 14): local-only 11.87, pooled 11.17. Both baselines
 gained from age as well, so at size 64 local-only was ahead of FedAvg (12.30).
+References at the kept setting 18: **local-only 11.05, pooled 11.09, FedAvg 11.62**. On validation,
+federated training does NOT beat local-only. Local-only picks its best epoch separately for each
+operator, on as few as 10 engines, which flatters it somewhat; the test set decides.
 
 A slip worth recording: the first try at run 1 passed its arguments wrongly, so "local",
 "pooled" and "fedavg" all silently ran the default FedAvg and printed identical numbers.
