@@ -23,7 +23,7 @@ SETTINGS = {
     "smooth": 0,                 # span of the backward-looking sensor average (0 = off)
     "age": True,                 # also feed the flight number
     "channels": 32,
-    "hidden": 64,
+    "hidden": 128,
     "dropout": 0.2,
     "lr": 1e-3,
     "batch": 256,

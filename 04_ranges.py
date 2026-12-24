@@ -52,14 +52,18 @@ def range_scores(df, kind):
 
     absolute : start from the point prediction.
     quantile : start from the network's 5%-95% range (conformalised quantiles).
+    scaled   : absolute error divided by the network's own error estimate (sd), so
+               the range is wide where the network says it is unsure.
     """
     if kind == "absolute":
         return (df.y - df.point).abs().to_numpy()
+    if kind == "scaled":
+        return ((df.y - df.point).abs() / df.sd).to_numpy()
     return np.maximum(df.q_low - df.y, df.y - df.q_high).to_numpy()
 
 
 def start_range(df, kind):
-    if kind == "absolute":
+    if kind in ("absolute", "scaled"):
         return df.point.to_numpy(), df.point.to_numpy()
     return df.q_low.to_numpy(), df.q_high.to_numpy()
 
@@ -105,10 +109,12 @@ def ours(cal, target, bands=BANDS, levels=LEVELS, min_engines=MIN_ENGINES, kind=
     cal, target = add_groups(cal, bands), add_groups(target, bands)
     widen, record = grouped_corrections(cal, target, range_scores(cal, kind), levels, min_engines)
     low, high = start_range(target, kind)
+    unit = target.sd.to_numpy() if kind == "scaled" else 1.0     # size of one score step
+    cal_unit = cal.sd.to_numpy() if kind == "scaled" else 1.0
     # the lower limit starts from the lower edge of the starting range
-    slack = start_range(cal, kind)[0] - cal.y.to_numpy()
+    slack = (start_range(cal, kind)[0] - cal.y.to_numpy()) / cal_unit
     drop, _ = grouped_corrections(cal, target, slack, levels, min_engines)
-    return low - widen, high + widen, low - drop, record
+    return low - widen * unit, high + widen * unit, low - drop * unit, record
 
 
 def histogram_quantile(cal, scores):

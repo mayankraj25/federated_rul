@@ -28,8 +28,15 @@ differences below about 0.3 are within seed-to-seed noise.
 | 13 | LSTM size 128 (vs 7) | from #11 | 13.07 | 12.90 | 11.42 | 13.52 | 12.73 | dropped for #14 |
 | 14 | flight number as input (vs 7) | from #9 | 11.96 | 13.14 | 10.88 | 13.22 | 12.30 | **kept** |
 | 15 | 20 rounds (vs 7) | best round was often the last | 13.44 | 13.99 | 11.80 | 13.47 | 13.18 | dropped |
+| 16 | pooled, learning rate 0.0003 (vs pooled 11.17) | pooled peaked by round 3-7 | 11.95 | 13.04 | 10.17 | 12.79 | 11.99 | dropped |
+| 17 | local, learning rate 0.0003 (vs local 11.87) | give local-only a fair chance | 13.77 | 13.49 | 12.38 | 13.71 | 13.34 | dropped |
+| 18 | LSTM size 128 (vs 14) | retest with age | 11.49 | 13.06 | 9.92 | 12.00 | 11.62 | **kept** |
+| 19 | learning rate 0.0005 (vs 14) | steadier rounds | 12.36 | 13.72 | 11.47 | 13.77 | 12.83 | dropped |
+| 20 | FedProx, mu 0.1 (vs 14) | stronger pull | 11.90 | 14.42 | 11.34 | 13.79 | 12.86 | dropped, mu stays 0.01 |
 
 Runs 2-6 are compared with run 1. References at window 80 without age: local-only 13.01, pooled 12.47.
+References at window 80 with age (setting 14): local-only 11.87, pooled 11.17. Both baselines
+gained from age as well, so at size 64 local-only was ahead of FedAvg (12.30).
 
 A slip worth recording: the first try at run 1 passed its arguments wrongly, so "local",
 "pooled" and "fedavg" all silently ran the default FedAvg and printed identical numbers.
