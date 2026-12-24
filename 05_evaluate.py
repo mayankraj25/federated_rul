@@ -155,8 +155,11 @@ def draw_ranges(ranges, view):
         axes[0, col].text(axes[0, col].get_xlim()[1], 0.9, " 90%", va="center", color=SOFT, fontsize=9)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), frameon=False, ncol=4,
                loc="lower center", bbox_to_anchor=(0.5, -0.04), labelcolor=SOFT)
+    fig.suptitle({"official": "Test engines, last recorded flight",
+                  "all_flights": f"{SPLIT.capitalize()} engines, every flight"}[view],
+                 x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
-    save(fig, "ranges")
+    save(fig, f"ranges_{view}")
 
 
 def draw_curves():
@@ -170,6 +173,7 @@ def draw_curves():
             ax.fill_between(mean.index, mean - std, mean + std, color=COLOURS[m], alpha=0.12, lw=0)
         style(ax, op, "Validation RMSE, flights" if op == "FD001" else "")
         ax.set_xlabel("Round", color=SOFT)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
     axes[0].legend(frameon=False, labelcolor=SOFT)
     fig.tight_layout()
     save(fig, "federated_curves")
@@ -186,7 +190,8 @@ def main():
 
     main_view = "official" if SPLIT == "test" else "all_flights"
     draw_points(points, main_view)
-    draw_ranges(ranges, "all_flights")
+    for view in ranges["view"].unique():
+        draw_ranges(ranges, view)
     draw_curves()
 
     for view in points["view"].unique():

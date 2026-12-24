@@ -3,6 +3,7 @@ Stage 4 - Turn predictions into ranges that should be right 90% of the time.
 
 Reads : data/predictions/seed{S}_{fedavg,member1..4}.parquet
 Writes: results/ranges/seed{S}.parquet   (ranges for validation, demo and test flights)
+        results/demo_flights.csv         (seed 0, demo engines only: all the app needs)
         results/calibration_groups.csv   (the correction each group ended up with)
 
 Methods, all built on the same federated model
@@ -168,6 +169,8 @@ def main():
             out[f"{name}_high"] = np.clip(high, 0, c.RUL_CAP)
             out[f"{name}_limit"] = np.clip(limit, 0, c.RUL_CAP)
         out.to_parquet(f"{OUT_DIR}/seed{seed}.parquet")
+        if seed == 0:
+            out[out.split == "demo"].round(2).to_csv("results/demo_flights.csv", index=False)
         records += [(seed, "+".join(LEVELS[d]), str(g), k, q) for d, g, k, q in record]
         print(f"seed {seed}: ranges for {len(out)} flights, {len(record)} calibration groups")
 
