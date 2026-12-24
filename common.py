@@ -27,11 +27,11 @@ SETTINGS = {
     "dropout": 0.2,
     "lr": 1e-3,
     "batch": 256,
-    "epochs": 25,                # epochs for local-only and pooled training
-    "rounds": 25,                # federated rounds
+    "epochs": 12,                # epochs for local-only and pooled training
+    "rounds": 12,                # federated rounds
     "local_epochs": 1,           # passes over own data per round
     "mu": 0.01,                  # FedProx pull towards the shared model
-    "client_weight": "size",     # "size" = by number of windows, "equal" = same say
+    "client_weight": "equal",    # "equal" = same say, "size" = by number of windows
 }
 MIN_FLIGHTS = 15         # do not predict before an engine has flown this often
 

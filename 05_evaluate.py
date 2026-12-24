@@ -2,6 +2,7 @@
 Stage 5 - Score everything and draw the figures.
 
   python 05_evaluate.py val     validation engines, used while improving
+  python 05_evaluate.py val 0   the same for seed 0 only
   python 05_evaluate.py test    official test engines, for final reporting only
 
 Reads : data/predictions/, results/ranges/, results/curves/
@@ -24,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import common as c
 
-SEEDS = [0, 1, 2, 3, 4]
+SEEDS = [int(a) for a in sys.argv[2:]] or [0, 1, 2, 3, 4]
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else "test"
 OUT_DIR = {"val": "results/validation", "test": "results/final"}[SPLIT]
 POINT_METHODS = ["local", "pooled", "fedavg", "fedprox"]
@@ -100,7 +101,7 @@ def summarise(df, keys):
     values = [col for col in df.columns if col not in keys + ["seed"]]
     out = df.groupby(keys, sort=False)[values].agg(["mean", "std"])
     out.columns = [f"{a}_{b}" for a, b in out.columns]
-    return out.dropna(axis=1, how="all").reset_index()
+    return out.reset_index()
 
 
 # ---------------------------------------------------------------- figures

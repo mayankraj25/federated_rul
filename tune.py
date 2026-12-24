@@ -18,6 +18,7 @@ def main():
         at = args.index("--seeds")
         args, seeds = args[:at], [int(a) for a in args[at + 1:]]
     method, cfg = args[0], dict(c.SETTINGS)
+    assert method in ("local", "pooled", "fedavg", "fedprox"), f"unknown method {method!r}"
     for change in args[1:]:
         key, value = change.split("=")
         assert key in cfg, f"unknown setting {key}"
