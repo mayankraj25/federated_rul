@@ -18,10 +18,10 @@ DEVICE = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 # Settings chosen on validation engines only. results/EXPERIMENTS.md has the history.
 SETTINGS = {
-    "window": 50,                # flights the network looks back on
+    "window": 80,                # flights the network looks back on
     "sensors": [2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 17, 20, 21],
     "smooth": 0,                 # span of the backward-looking sensor average (0 = off)
-    "age": False,                # also feed the flight number
+    "age": True,                 # also feed the flight number
     "channels": 32,
     "hidden": 64,
     "dropout": 0.2,
