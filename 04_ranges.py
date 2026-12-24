@@ -13,7 +13,7 @@ Methods, all built on the same federated model
   ours      grouped conformal, computed inside each operator (details below).
 
 How "ours" works
-  Groups      operator > flying condition > predicted-RUL band. The band uses the
+  Groups      operator, flying condition and predicted-RUL band. The band uses the
               PREDICTED life, because the true one is unknown in flight.
   Engines     Windows of one engine are near copies of each other, so 5000 windows
               from 20 engines carry about 20 engines' worth of evidence. Each engine
@@ -41,7 +41,7 @@ Z_TWO_SIDED, Z_ONE_SIDED = 1.645, 1.282          # normal quantiles for 90%
 HISTOGRAM_STEP = 0.25                            # flights, for the shared histogram
 
 # Choices for "ours", made on validation engines
-BANDS = [30, 60]                 # predicted RUL: 0-30, 31-60, 61+
+BANDS = [30, 60, 100]            # predicted RUL: 0-30, 31-60, 61-100, 101+
 LEVELS = [["op", "cond", "band"], ["op", "band"], ["op"]]
 MIN_ENGINES = 15
 SCORE = "absolute"               # see range_scores

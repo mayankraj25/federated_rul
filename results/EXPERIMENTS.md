@@ -46,3 +46,23 @@ operator, on as few as 10 engines, which flatters it somewhat; the test set deci
 A slip worth recording: the first try at run 1 passed its arguments wrongly, so "local",
 "pooled" and "fedavg" all silently ran the default FedAvg and printed identical numbers.
 `tune.py` now stops on an unknown method.
+
+## Part B: the ranges
+
+Base model: the locked FedAvg model. Validation engines, all flights, engines counted equally,
+mean of seeds 0-4. Goal: 90% for each operator, then as narrow as possible. "Near failure" means
+30 or fewer true flights left.
+
+| # | Change | Why | FD001 | FD002 | FD003 | FD004 | Mean width | Near-failure coverage / width | Decision |
+|---|---|---|---|---|---|---|---|---|---|
+| - | plain conformal | the method to beat | 0.890 | 0.840 | 0.905 | 0.880 | 30.7 | 0.995 / 33.3 | baseline |
+| - | ours, first version: absolute error, bands 0-30/31-60/61+ | | 0.936 | 0.885 | 0.950 | 0.911 | 34.3 | 0.938 / 15.2 | reference |
+| 23 | split the top band at 100 | 61+ mixes wearing and healthy engines | 0.933 | 0.884 | 0.944 | 0.909 | 33.5 | 0.938 / 15.2 | **kept**: closest to 90%, narrower |
+| 24 | start from the network's quantiles | width can adapt per flight | 0.938 | 0.883 | 0.949 | 0.908 | 33.2 | 0.923 / 15.5 | dropped: a tie, more complex |
+| 25 | divide errors by the network's own sd | same | 0.942 | 0.884 | 0.953 | 0.909 | 33.4 | 0.936 / 16.0 | dropped: a tie, more complex |
+
+Ablations, not candidates: without flying condition 34.3 wide with the same coverage, so the
+condition adds almost nothing once sensors are scaled per condition. Without bands (operator
+only) 37.9 wide and 39.5 near failure, so the RUL bands do most of the work.
+
+Stopped here: 25 experiments reached. Settings were committed before the test set was scored.
