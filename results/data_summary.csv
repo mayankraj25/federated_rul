@@ -1,0 +1,5 @@
+operator,conditions,train_engines,val_engines,cal_engines,demo_engines,test_engines,shortest_test_engine
+FD001,1,60,10,20,10,100,31
+FD002,6,156,26,52,26,259,21
+FD003,1,60,10,20,10,100,38
+FD004,6,149,25,50,25,248,19
